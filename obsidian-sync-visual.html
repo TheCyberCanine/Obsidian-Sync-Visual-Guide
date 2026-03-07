@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obsidian Sync Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a0a0f;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .card {
+    width: 680px;
+    background: #0f0f1a;
+    border: 1px solid #1e1e35;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Ambient glow */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 200px;
+    background: radial-gradient(ellipse, rgba(124, 77, 255, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Header */
+  .header {
+    padding: 24px 36px 18px;
+    border-bottom: 1px solid #1a1a2e;
+    position: relative;
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(124, 77, 255, 0.12);
+    border: 1px solid rgba(124, 77, 255, 0.3);
+    color: #a78bfa;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+  }
+
+  .title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #f0eeff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .title span {
+    color: #7c4dff;
+  }
+
+  .subtitle {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #6b6b8a;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  /* Vault icon top-right */
+  .vault-icon {
+    position: absolute;
+    top: 24px; right: 36px;
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .vault-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Steps */
+  .steps {
+    padding: 16px 36px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 9px 0;
+    border-bottom: 1px solid #141428;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step:nth-child(1) { animation-delay: 0.1s; }
+  .step:nth-child(2) { animation-delay: 0.2s; }
+  .step:nth-child(3) { animation-delay: 0.3s; }
+  .step:nth-child(4) { animation-delay: 0.4s; }
+  .step:nth-child(5) { animation-delay: 0.5s; }
+
+  .step-num {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, #1c1c35, #14142a);
+    border: 1px solid #2a2a4a;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: #7c4dff;
+    flex-shrink: 0;
+  }
+
+  .step-content { padding-top: 2px; }
+
+  .step-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e8e4ff;
+    margin-bottom: 5px;
+    letter-spacing: -0.01em;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: #5e5e80;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .step-desc strong {
+    color: #8b7bcc;
+    font-weight: 600;
+  }
+
+  /* Sync options pills row */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #141428;
+    border: 1px solid #1e1e3a;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: #7a7aaa;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .pill.highlight {
+    background: rgba(124, 77, 255, 0.08);
+    border-color: rgba(124, 77, 255, 0.2);
+    color: #9d87e8;
+  }
+
+  /* Warning box */
+  .warning {
+    margin: 4px 36px 20px;
+    background: rgba(255, 171, 64, 0.05);
+    border: 1px solid rgba(255, 171, 64, 0.18);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .warn-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .warn-text {
+    font-size: 12.5px;
+    color: #8a7a60;
+    line-height: 1.7;
+  }
+
+  .warn-text strong {
+    color: #c9a84c;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid #141428;
+    padding: 12px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #3a3a5a;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-right {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #7c4dff;
+    opacity: 0.5;
+  }
+  .dot:nth-child(2) { opacity: 0.3; }
+  .dot:nth-child(3) { opacity: 0.15; }
+
+  /* connector line between steps */
+  .step-connector {
+    grid-column: 1;
+    width: 1px;
+    height: 14px;
+    background: linear-gradient(to bottom, #2a2a4a, transparent);
+    margin: 0 auto;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="header">
+    <div class="vault-icon"><img src="data:image/jpeg;base64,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" alt="Obsidian" /></div>
+    <div class="tag">OBSIDIAN GUIDE</div>
+    <h1 class="title">Sync Your Vault<br>Across <span>Every Device</span></h1>
+    <p class="subtitle"><strong>5 steps · works with any sync service · no data loss</strong></p>
+  </div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">Choose a Sync Method</div>
+        <div class="step-desc">Pick one and stick with it. All options work — choose based on your budget and privacy needs.</div>
+        <div class="pills">
+          <div class="pill highlight">⭐ Obsidian Sync</div>
+          <div class="pill">☁️ Google Drive</div>
+          <div class="pill">📦 Dropbox</div>
+          <div class="pill">☁️ iCloud</div>
+          <div class="pill">🔒 Syncthing</div>
+          <div class="pill">🌿 Git</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">Find Your Vault Folder</div>
+        <div class="step-desc">
+          Open Obsidian → <strong>Vault Switcher</strong> (bottom left) → click <strong>⋯</strong> next to your vault → <strong>"Show in system explorer"</strong> → close Obsidian.
+          <br><br>You'll see the folder that contains all your notes.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">Move the Vault to Your Sync Location</div>
+        <div class="step-desc">
+          Move the <strong>entire folder</strong> — don't copy individual files. Drag it into your cloud service folder, or configure it in Syncthing/Git. Wait for the sync to fully complete before continuing.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-title">Reopen the Vault in Obsidian</div>
+        <div class="step-desc">
+          Open Obsidian → <strong>"Open another vault"</strong> → <strong>"Open folder as vault"</strong> → select the vault in its new cloud location. Your notes appear exactly as before.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <div class="step-title">Add Other Devices</div>
+        <div class="step-desc">
+          On each device: install the same sync service → let the vault <strong>fully download</strong> → open Obsidian → <strong>"Open folder as vault"</strong> → select the synced folder.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="warning">
+    <div class="warn-icon">⚠️</div>
+    <div class="warn-text">
+      <strong>Safety Rules</strong>
+      Don't edit the same note on two devices at once · Let syncing finish before shutting down · Keep backups in case of sync conflicts
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">OBSIDIAN SYNC SETUP · by <span style="color: #a78bfa; font-weight: 700; letter-spacing: 0.05em;">Connor Gibson</span></div>
+    <div class="footer-right">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
