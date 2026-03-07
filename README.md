@@ -1,5 +1,4 @@
 
-A clean, dark-themed visual card explaining how to sync your Obsidian vault across all your devices.
 # Obsidian Sync Visual Guide
 
 A clean, dark-themed visual card explaining how to sync your Obsidian vault across all your devices. Built as a single self-contained HTML file and exported as a PNG for sharing on LinkedIn.
