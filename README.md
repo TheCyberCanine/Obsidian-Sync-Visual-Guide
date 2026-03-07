@@ -65,4 +65,4 @@ asyncio.run(main())
 
 ## 📬 Connect
 
-Follow me on [LinkedIn](https://www.linkedin.com/in/connor-gibson) for more guides like this.
+Follow me on [LinkedIn](https://www.linkedin.com/in/connorwgibson) for more guides like this.
