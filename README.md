@@ -12,7 +12,7 @@ Made by **Connor Gibson**.
 | File | Description |
 |---|---|
 | `obsidian-sync-visual.html` | Source code for the card |
-| `obsidian-sync-visual.png` | Exported PNG — ready to post |
+| `obsidian-sync-visual.png` | Exported PNG, ready to post |
 
 ---
 
