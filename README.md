@@ -5,6 +5,8 @@ A clean, dark-themed visual card explaining how to sync your Obsidian vault acro
 
 Made by **Connor Gibson**.
 
+**View the card:** [PNG](obsidian-sync-visual.png) · [HTML source](obsidian-sync-visual.html)
+
 ---
 
 ## 📦 Files
