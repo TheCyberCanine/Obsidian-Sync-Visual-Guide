@@ -1,7 +1,7 @@
 
 # Obsidian Sync Visual Guide
 
-A clean, dark-themed visual card explaining how to sync your Obsidian vault across all your devices. Built as a single self-contained HTML file and exported as a PNG for sharing on LinkedIn.
+A clean, dark-themed visual card explaining how to sync your Obsidian vault across all your devices. Built as a single self-contained HTML file, with an exported PNG version.
 
 Made by **Connor Gibson**.
 
@@ -12,7 +12,7 @@ Made by **Connor Gibson**.
 | File | Description |
 |---|---|
 | `obsidian-sync-visual.html` | Source code for the card |
-| `obsidian-sync-visual.png` | Exported PNG, ready to post |
+| `obsidian-sync-visual.png` | Exported PNG version |
 
 ---
 
@@ -59,9 +59,3 @@ async def main():
 
 asyncio.run(main())
 ```
-
----
-
-## 📬 Connect
-
-Follow me on [LinkedIn](https://www.linkedin.com/in/connorwgibson) for more guides like this.
