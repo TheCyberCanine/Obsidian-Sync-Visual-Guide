@@ -1,4 +1,4 @@
 remote_theme: just-the-docs/just-the-docs
-color_scheme: dark
+color_scheme: light
 title: Obsidian Sync Visual Guide
 description: A clean, dark-themed visual card explaining how to sync your Obsidian vault across all your devices. Built as a single self-contained HTML file, with an exported PNG version.
