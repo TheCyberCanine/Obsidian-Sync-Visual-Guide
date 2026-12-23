@@ -7,6 +7,8 @@ Made by **Connor Gibson**.
 
 **View the card:** [PNG](obsidian-sync-visual.png) · [HTML source](obsidian-sync-visual.html)
 
+![Obsidian Sync Visual Guide](obsidian-sync-visual.png)
+
 ---
 
 ## 📦 Files
